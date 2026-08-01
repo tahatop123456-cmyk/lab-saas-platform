@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدخول للنتيجة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-50:#E6F1FB; --blue-100:#B5D4F4; --blue-400:#378ADD;
+    --blue-600:#185FA5; --blue-800:#0C447C; --blue-900:#042C53;
+    --ink:#1B2430; --ink-soft:#5A6472; --ink-faint:#9AA3AF;
+    --paper:#FFFFFF; --canvas:#F4F7FB; --line:#E2E8F0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Tajawal', sans-serif;
+    background:var(--canvas); color:var(--ink);
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .box{ width:100%; max-width:380px; text-align:center; }
+
+  .lab-logo{
+    width:60px; height:60px; border-radius:50%;
+    background:linear-gradient(150deg, var(--blue-800), var(--blue-900));
+    color:var(--blue-50);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:22px; margin:0 auto 14px;
+  }
+  .lab-name{ font-size:17px; font-weight:700; }
+  .lab-sub{ font-size:12px; color:var(--ink-faint); margin-top:3px; margin-bottom:26px; font-weight:400; }
+
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    padding:24px 22px; box-shadow:0 1px 3px rgba(4,44,83,0.06), 0 12px 32px -12px rgba(4,44,83,0.10);
+  }
+  .card p{ font-size:13px; color:var(--ink-soft); margin-bottom:16px; line-height:1.7; }
+
+  .code-field{
+    width:100%; padding:14px; border-radius:10px; border:1.5px solid var(--line);
+    background:var(--canvas); text-align:center; font-family:'Tajawal', monospace;
+    font-size:19px; font-weight:700; letter-spacing:4px; color:var(--blue-800);
+    text-transform:uppercase; margin-bottom:18px;
+  }
+  .code-field:focus{ outline:none; border-color:var(--blue-400); }
+
+  .btn-confirm{
+    width:100%; padding:14px; border-radius:10px; border:none;
+    background:var(--blue-800); color:#fff; font-family:inherit;
+    font-size:14.5px; font-weight:700; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:background .15s;
+  }
+  .btn-confirm:hover{ background:var(--blue-900); }
+  .btn-confirm:active{ transform:scale(0.98); }
+
+  .hint{ font-size:11px; color:var(--ink-faint); margin-top:16px; }
+
+  /* fallback state: no code in link */
+  .manual-note{
+    display:none; background:var(--blue-50); color:var(--blue-800);
+    font-size:12px; font-weight:500; padding:10px 14px; border-radius:8px;
+    margin-bottom:16px; text-align:right;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div class="lab-logo">و</div>
+  <div class="lab-name">مختبر الوليد للتحاليل المرضية</div>
+  <div class="lab-sub">الفلوجة - الأنبار</div>
+
+  <div class="card">
+    <div class="manual-note" id="manualNote">ادخل الكود المرسل لك عبر واتساب</div>
+    <p>اضغط تأكيد لعرض نتيجة تحاليلك</p>
+    <input type="text" class="code-field" id="codeInput" value="A8F3K9X2" readonly>
+    <button class="btn-confirm" id="confirmBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      عرض النتيجة
+    </button>
+    <div class="hint">التقرير خاص وسري لهذا المريض فقط</div>
+  </div>
+</div>
+
+<script>
+  // في التطبيق الفعلي: الكود ياخذ من رابط الصفحة نفسه
+  // مثال: tq.lab/alwaleed/r/A8F3K9X2  → يقرأ الكود من الـ URL path
+  const params = new URLSearchParams(window.location.search);
+  const codeFromLink = params.get('code');
+  const input = document.getElementById('codeInput');
+  const note = document.getElementById('manualNote');
+
+  if (codeFromLink) {
+    input.value = codeFromLink.toUpperCase();
+  } else {
+    // ما اكو كود بالرابط - حالة نادرة (مثلاً المريض فتح الصفحة العامة يدوي)
+    input.readOnly = false;
+    input.value = '';
+    input.placeholder = 'اكتب الكود هنا';
+    note.style.display = 'block';
+  }
+
+  input.addEventListener('input', function () {
+    const pos = input.selectionStart;
+    input.value = input.value.toUpperCase();
+    input.setSelectionRange(pos, pos);
+  });
+
+  document.getElementById('confirmBtn').addEventListener('click', function () {
+    // في التطبيق الفعلي: يتحقق من الكود بقاعدة البيانات ثم ينقل لصفحة النتيجة
+    window.location.href = 'result.html';
+  });
+</script>
+
+</body>
+</html>
